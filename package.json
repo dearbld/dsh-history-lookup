@@ -1,0 +1,33 @@
+{
+  "name": "dsh-history-lookup",
+  "version": "0.1.1",
+  "description": "Session-scoped history lookup for DSH agents — after context compaction, find earlier wording, paths, IDs and numbers by literal search over the calling session's own events, then read the original event by seq. Read-only, no index, off by default.",
+  "main": "index.cjs",
+  "type": "commonjs",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dearbld/dsh-history-lookup.git"
+  },
+  "keywords": ["dsh", "cordis", "plugin", "history", "search", "compaction", "session", "tools"],
+  "engines": { "node": ">=18" },
+  "files": [
+    "index.cjs",
+    "flag.cjs",
+    "present.cjs",
+    "README.md",
+    "LICENSE",
+    "test/flag.test.cjs",
+    "test/plugin.test.cjs"
+  ],
+  "scripts": {
+    "test": "node --test test/flag.test.cjs test/plugin.test.cjs"
+  },
+  "exports": {
+    ".": "./index.cjs",
+    "./package.json": "./package.json"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh": ">=0.1.0"
+  }
+}
