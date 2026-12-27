@@ -1,0 +1,7 @@
+# Bundle mount declaration for dsh-history-lookup.
+# The DSH plugin loader applies this insert when the package is listed in the
+# profile's bundles. No configuration is required here; all runtime options
+# come from environment variables or the flag file (see README).
+- insert:
+    - id: dsh-history-lookup
+      name: "dsh-history-lookup"

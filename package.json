@@ -15,11 +15,17 @@
     "index.cjs",
     "flag.cjs",
     "present.cjs",
+    "cordis.patch.yml",
     "README.md",
     "LICENSE",
     "test/flag.test.cjs",
     "test/plugin.test.cjs"
   ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
   "scripts": {
     "test": "node --test test/flag.test.cjs test/plugin.test.cjs"
   },
