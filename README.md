@@ -49,7 +49,7 @@ The plugin also registers one non-interpolated system-prompt section named `tool
 
 ## Install
 
-The package ships no bundle patch file, so it is mounted through your profile's own patch layer.
+The package ships its own bundle patch (`dsh.bundle.patch` → `cordis.patch.yml`), so installing it activates the plugin without editing your profile.
 
 ### From source (currently available)
 
@@ -77,7 +77,7 @@ The steps below are the same for both install forms; the `package.json` dependen
 
    `dsh plugin --profile <name> add dsh-history-lookup` performs the same install step.
 
-2. Mount the plugin in that profile's `cordis.patch.yml`:
+2. Only if you deselect the bundle, mount the plugin in that profile's `cordis.patch.yml`:
 
    ```yaml
    - insert:
@@ -91,7 +91,7 @@ The steps below are the same for both install forms; the `package.json` dependen
    history-lookup: op=online v=0.1.1 mode=off order=2301
    ```
 
-Do not list the package in `dsh.profile.bundles`: a bundle entry must declare `dsh.bundle.patch` in its own `package.json`, and this package declares none, so such an entry would be skipped.
+The package declares `dsh.bundle.patch`, so listing it in `dsh.profile.bundles` is supported and is what an install does by default.
 
 Required host services (`inject`): `tools`, `systemPrompt`, `sessionQuery`, `agents`.
 
