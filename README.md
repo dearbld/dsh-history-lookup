@@ -51,6 +51,24 @@ The plugin also registers one non-interpolated system-prompt section named `tool
 
 The package ships no bundle patch file, so it is mounted through your profile's own patch layer.
 
+### From source (currently available)
+
+```bash
+dsh plugin --profile web add git+https://github.com/dearbld/dsh-history-lookup.git
+```
+
+The spec is the GitHub repository address. DSH runs pnpm in the profile directory to fetch the package from git and checks the package's bundle declaration.
+
+### From npm (not yet published)
+
+```bash
+dsh plugin --profile web add dsh-history-lookup
+```
+
+This package is not on npm yet; use the source install above. The command will work once the package is published to the npm registry.
+
+The steps below are the same for both install forms; the `package.json` dependency of step 1 resolves from the npm registry, so it also only works after publication.
+
 1. Add the dependency to your profile's `package.json` and install it:
 
    ```json
